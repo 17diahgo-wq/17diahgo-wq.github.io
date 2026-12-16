@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeamSolo AI Studio — AI 숏폼 제작 · 자동화 파이프라인</title>
+<meta name="description" content="병원·건기식·부동산·사주 상담 업종을 위한 AI 숏폼(쇼츠·릴스) 제작. 파일럿 1편 30만 원, 월 20편 150만 원, 자동화 파이프라인 구축 200만 원.">
+<meta property="og:title" content="TeamSolo AI Studio — AI 숏폼 제작 · 자동화">
+<meta property="og:description" content="기획·대본·AI 영상·자막·업로드까지. 파일럿 1편 30만 원부터.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0b0d'/><path d='M28 66V34h14c9 0 14 4 14 11s-5 11-14 11h-6v10z' fill='%23e5b567'/><circle cx='70' cy='62' r='7' fill='%237ee0b8'/></svg>">
+<style>
+  :root{
+    --bg:#0a0b0d;
+    --bg-2:#0e1014;
+    --panel:#12141a;
+    --panel-2:#171a21;
+    --line:#252932;
+    --line-soft:#1c1f27;
+    --text:#eef1f5;
+    --muted:#9aa2af;
+    --muted-2:#6f7886;
+    --gold:#e5b567;
+    --gold-soft:rgba(229,181,103,.12);
+    --mint:#7ee0b8;
+    --mint-soft:rgba(126,224,184,.10);
+    --radius:18px;
+    --max:1120px;
+    --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+    font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;
+    letter-spacing:-.01em;word-break:keep-all;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  ::selection{background:var(--gold);color:#0a0b0d}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold);display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);opacity:.7}
+  h1,h2,h3,h4{margin:0;line-height:1.25;letter-spacing:-.03em;font-weight:800}
+  h2{font-size:clamp(24px,3.4vw,38px)}
+  h3{font-size:clamp(18px,2vw,21px)}
+  p{margin:0}
+  .muted{color:var(--muted)}
+  .small{font-size:13.5px;line-height:1.65}
+  .tiny{font-size:12px;line-height:1.6;color:var(--muted-2)}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,11,13,.82);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}
+  .mark{
+    width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+    background:linear-gradient(140deg,#e5b567,#c58f36);
+    display:grid;place-items:center;color:#171105;font-size:14px;font-weight:900;
+    box-shadow:0 0 0 1px rgba(229,181,103,.35),0 6px 18px rgba(229,181,103,.18);
+  }
+  .brand .name{display:block;line-height:1.2}
+  .brand b{display:block;font-size:16px}
+  .brand em{display:block;font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.14em;color:var(--muted-2);text-transform:uppercase;margin-top:2px}
+  nav{display:flex;align-items:center;gap:26px;font-size:14px;color:var(--muted)}
+  nav a:hover{color:var(--text)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 20px;border-radius:11px;font-weight:700;font-size:14px;
+    border:1px solid transparent;transition:.18s ease;cursor:pointer;white-space:nowrap;
+  }
+  .btn-primary{background:var(--gold);color:#170f02;box-shadow:0 8px 24px rgba(229,181,103,.18)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(229,181,103,.26)}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{border-color:#3a3f4b;background:rgba(255,255,255,.05)}
+  .nav-cta{display:inline-flex}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:clamp(56px,9vw,104px) 0 clamp(48px,7vw,84px);overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:-30% -10% auto -10%;height:120%;
+    background:
+      radial-gradient(46% 52% at 18% 8%,rgba(229,181,103,.13),transparent 70%),
+      radial-gradient(40% 46% at 88% 0%,rgba(126,224,184,.09),transparent 72%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(60% 60% at 50% 20%,#000,transparent 85%);
+    mask-image:radial-gradient(60% 60% at 50% 20%,#000,transparent 85%);
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,56px);align-items:end}
+  .hero h1{font-size:clamp(34px,5.4vw,58px);margin:20px 0 0;letter-spacing:-.045em}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero .lead{margin-top:20px;font-size:clamp(15px,1.5vw,17px);color:#c3c9d3;max-width:36em}
+  .hero-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+  .hero-note{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:12.5px;color:var(--muted-2)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(126,224,184,.14);flex:0 0 auto}
+  .hero-card{
+    border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,#141720,#0f1116);
+    padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.35);
+  }
+  .hero-card .hd{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted-2);letter-spacing:.02em}
+  .pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--mint-soft);color:var(--mint);border:1px solid rgba(126,224,184,.22)}
+  .kt{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);border-radius:12px;overflow:hidden;margin-top:16px}
+  .kt div{background:#111419;padding:15px 16px}
+  .kt b{display:block;font-size:clamp(20px,2.4vw,26px);font-weight:800;letter-spacing:-.03em}
+  .kt b i{font-style:normal;font-size:12px;font-weight:700;color:var(--muted);margin-left:3px;letter-spacing:0}
+  .kt span{font-size:11.5px;color:var(--muted-2);display:block;margin-top:3px;line-height:1.45}
+  .hero-card .foot{margin-top:14px;font-size:11.5px;color:var(--muted-2);line-height:1.6}
+
+  /* ---------- section ---------- */
+  section{padding:clamp(56px,7vw,92px) 0;border-top:1px solid var(--line-soft);position:relative}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+  .sec-head p{color:var(--muted);font-size:14.5px;max-width:34em;margin-top:12px}
+
+  /* ---------- portfolio ---------- */
+  .works{display:grid;gap:18px}
+  .work{
+    display:grid;grid-template-columns:64px 1fr 300px;gap:22px;align-items:start;
+    border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+    background:linear-gradient(180deg,#101319,#0c0e12);transition:.2s ease;
+  }
+  .work:hover{border-color:#343a46;transform:translateY(-2px)}
+  .work .no{
+    width:64px;height:64px;border-radius:16px;display:grid;place-items:center;
+    font-weight:800;font-size:15px;color:var(--gold);background:var(--gold-soft);
+    border:1px solid rgba(229,181,103,.22);letter-spacing:.02em;
+  }
+  .work h3{margin-bottom:6px}
+  .work .meta{font-size:12px;color:var(--muted-2);letter-spacing:.02em;margin-bottom:10px}
+  .work p{font-size:14px;color:#b8bfc9;max-width:42em}
+  .work .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+  .tag{font-size:11.5px;padding:4px 9px;border-radius:7px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.02)}
+  .figs{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-left:1px solid var(--line-soft);padding-left:22px}
+  .figs b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .figs span{display:block;font-size:11px;color:var(--muted-2);line-height:1.45;margin-top:2px}
+  .work a.link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;color:var(--gold);font-weight:700}
+  .work a.link:hover{color:#f3cd8c}
+  .works-foot{display:flex;gap:14px;align-items:flex-start;margin-top:18px;padding:16px 18px;border:1px dashed var(--line);border-radius:14px;background:rgba(255,255,255,.015)}
+  .works-foot .ico{color:var(--gold);font-weight:800;flex:0 0 auto}
+  .works-foot p{font-size:13px;color:var(--muted);line-height:1.7}
+
+  /* ---------- pricing ---------- */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .plan{
+    border:1px solid var(--line);border-radius:20px;padding:26px 24px 24px;
+    background:linear-gradient(180deg,#111419,#0c0e12);display:flex;flex-direction:column;position:relative;
+  }
+  .plan.featured{
+    border-color:rgba(229,181,103,.45);
+    background:linear-gradient(180deg,rgba(229,181,103,.09),rgba(12,14,18,.96) 42%);
+    box-shadow:0 24px 60px rgba(229,181,103,.08);
+  }
+  .plan .badge{
+    position:absolute;top:-11px;left:24px;font-size:11px;font-weight:800;letter-spacing:.04em;
+    background:var(--gold);color:#170f02;padding:4px 10px;border-radius:99px;
+  }
+  .plan .step{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--muted-2);text-transform:uppercase}
+  .plan h3{margin-top:10px;font-size:19px}
+  .plan .price{margin-top:16px;display:flex;align-items:baseline;gap:5px}
+  .plan .price b{font-size:clamp(26px,3vw,34px);font-weight:900;letter-spacing:-.04em}
+  .plan .price span{font-size:13px;color:var(--muted);font-weight:600}
+  .plan .goal{font-size:13px;color:#b6bdc8;margin-top:8px;min-height:44px}
+  .plan ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:9px}
+  .plan li{font-size:13.2px;color:#c6ccd5;padding-left:20px;position:relative;line-height:1.6}
+  .plan li::before{
+    content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:2px;
+    background:var(--mint-soft);border:1px solid rgba(126,224,184,.45);
+  }
+  .plan.featured li::before{background:var(--gold-soft);border-color:rgba(229,181,103,.5)}
+  .plan .plan-foot{margin-top:auto;padding-top:20px}
+  .plan .plan-foot .btn{width:100%}
+  .plan .note{margin-top:10px;font-size:11.5px;color:var(--muted-2);text-align:center;line-height:1.5}
+  .pricing-note{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .pricing-note div{border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.015)}
+  .pricing-note b{font-size:12.5px;color:var(--gold);display:block;margin-bottom:3px}
+  .pricing-note p{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+  /* ---------- industries ---------- */
+  .inds{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .ind{border:1px solid var(--line);border-radius:14px;padding:18px 16px;background:rgba(255,255,255,.018);transition:.18s ease}
+  .ind:hover{background:rgba(255,255,255,.045);border-color:#343a46}
+  .ind .em{font-size:18px}
+  .ind b{display:block;margin-top:10px;font-size:14.5px;letter-spacing:-.02em}
+  .ind p{font-size:12.3px;color:var(--muted);margin-top:6px;line-height:1.6}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+  .stepbox{border-top:1px solid var(--line);padding-top:18px;position:relative}
+  .stepbox::before{
+    counter-increment:s;content:"0" counter(s);
+    font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.1em;
+  }
+  .stepbox b{display:block;margin-top:8px;font-size:15px;letter-spacing:-.02em}
+  .stepbox p{font-size:12.8px;color:var(--muted);margin-top:6px;line-height:1.65}
+
+  /* ---------- honest ---------- */
+  .honest{
+    display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);
+    border:1px solid var(--line);border-radius:22px;padding:clamp(24px,3.4vw,38px);
+    background:linear-gradient(135deg,rgba(126,224,184,.06),rgba(12,14,18,.9) 55%);
+  }
+  .honest h2{font-size:clamp(21px,2.6vw,28px)}
+  .honest ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .honest li{display:flex;gap:12px;font-size:13.6px;color:#c3c9d3;line-height:1.65}
+  .honest li .k{color:var(--mint);font-weight:800;flex:0 0 auto;font-size:13px;padding-top:1px}
+  .honest .quote{margin-top:18px;font-size:13px;color:var(--muted-2);border-left:2px solid var(--gold);padding-left:14px;line-height:1.7}
+
+  /* ---------- faq ---------- */
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+  details{border-bottom:1px solid var(--line-soft);padding:16px 0}
+  summary{list-style:none;cursor:pointer;display:flex;gap:12px;justify-content:space-between;align-items:flex-start;font-size:14.2px;font-weight:700;letter-spacing:-.02em;line-height:1.55}
+  summary::-webkit-details-marker{display:none}
+  summary .pm{color:var(--gold);font-weight:800;flex:0 0 auto;transition:.2s ease;font-size:16px;line-height:1.3}
+  details[open] summary .pm{transform:rotate(45deg)}
+  details p{margin-top:10px;font-size:13.2px;color:var(--muted);line-height:1.75}
+
+  /* ---------- contact ---------- */
+  .contact{
+    border:1px solid rgba(229,181,103,.3);border-radius:24px;padding:clamp(28px,4vw,52px);
+    background:
+      radial-gradient(60% 90% at 12% 0%,rgba(229,181,103,.14),transparent 70%),
+      linear-gradient(180deg,#12151c,#0b0d11);
+    text-align:center;
+  }
+  .contact h2{font-size:clamp(24px,3.6vw,36px)}
+  .contact p{color:#b9c0ca;font-size:14.5px;margin-top:14px}
+  .mailbox{
+    display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:14px 20px;
+    border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.35);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;color:var(--text);
+    flex-wrap:wrap;justify-content:center;
+  }
+  .mailbox .u{color:var(--gold)}
+  .contact-actions{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+  .contact .fineprint{margin-top:22px;font-size:11.5px;color:var(--muted-2);line-height:1.7}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line-soft);padding:30px 0 40px;background:#08090b}
+  .footrow{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
+  .footrow .small{color:var(--muted-2);max-width:52em}
+  .footlinks{display:flex;gap:18px;font-size:12.5px;color:var(--muted)}
+  .footlinks a:hover{color:var(--text)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;align-items:start}
+    .plans{grid-template-columns:1fr}
+    .plan.featured{order:-1}
+    .works .work{grid-template-columns:52px 1fr;gap:16px}
+    .work .no{width:52px;height:52px;border-radius:13px;font-size:13px}
+    .figs{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line-soft);padding:14px 0 0;margin-top:4px}
+    .inds{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr 1fr}
+    .honest{grid-template-columns:1fr}
+    .faq{grid-template-columns:1fr}
+    .pricing-note{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    nav{display:none}
+    .bar{height:60px}
+    .hero{padding-top:44px}
+    .hero h1{font-size:clamp(30px,8.4vw,40px)}
+    .hero-actions .btn{flex:1 1 100%}
+    .kt{grid-template-columns:1fr 1fr}
+    .inds{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    section{padding:48px 0}
+    .work{padding:20px}
+    .mailbox{font-size:13px}
+    .contact-actions .btn{flex:1 1 100%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="TeamSolo AI Studio 홈">
+      <span class="mark">TS</span>
+      <span class="name"><b>TeamSolo AI Studio</b><em>AI Short-form Production</em></span>
+    </a>
+    <nav>
+      <a href="#work">실적</a>
+      <a href="#pricing">상품·단가</a>
+      <a href="#industries">대상 업종</a>
+      <a href="#process">진행 방식</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="#contact">문의하기</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">AI 숏폼 제작 · 자동화 파이프라인</div>
+        <h1>매일 올라가는 숏폼을<br><em>3일 안에</em> 시스템으로.</h1>
+        <p class="lead">
+          기획·대본·AI 영상·자막·업로드까지 한 사람이 끝까지 돌리는 제작 라인으로
+          병원·건기식·부동산·사주 상담처럼 <strong>설명이 필요한 업종</strong>의 세로 영상을 만듭니다.
+          촬영팀도, 편집자 섭외도 필요 없습니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pricing">파일럿 1편 30만 원으로 시작</a>
+          <a class="btn btn-ghost" href="#work">실제 채널 실적 보기</a>
+        </div>
+        <div class="hero-note"><span class="dot"></span>평일 문의 1영업일 내 회신 · 조회수는 보장하지 않고, 편수·납기·수정 횟수를 보장합니다</div>
+      </div>
+
+      <aside class="hero-card" aria-label="주요 수치">
+        <div class="hd"><span>자체 채널 실측 · 2026.12</span><span class="pill">LIVE</span></div>
+        <div class="kt">
+          <div><b>1,008<i>회</i></b><span>시니어 쇼츠 공개 12시간 내 조회</span></div>
+          <div><b>67<i>%</i></b><span>신규 채널 1호 쇼츠 평균 조회율</span></div>
+          <div><b>48<i>%</i></b><span>운세 쇼츠 평균 조회율</span></div>
+          <div><b>51.5<i>%</i></b><span>계속 시청 비율</span></div>
+        </div>
+        <p class="foot">
+          숫자는 운영 중인 자체 유튜브 채널의 유튜브 스튜디오 화면에서 확인한 값입니다.
+          채널을 막 시작한 상태의 값이라 큰 숫자는 아니지만, 어떤 구성이 끝까지 보게 만드는지는 이 숫자로 판단합니다.
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Portfolio</div>
+        <h2 style="margin-top:14px">직접 운영하며 검증한 세 개의 채널</h2>
+        <p>대행 실적이 아니라 <b>내 채널</b>에서 먼저 돌려 본 포맷입니다. 업종만 바꿔 같은 구조를 적용합니다.</p>
+      </div>
+    </div>
+
+    <div class="works">
+
+      <article class="work">
+        <div class="no">01</div>
+        <div>
+          <h3>다복 운세연구소 — 시니어 타깃 운세 쇼츠</h3>
+          <div class="meta">유튜브 쇼츠 · 매일 1~2편 발행 · 타깃 65세 이상 여성</div>
+          <p>
+            60대 이상이 한 화면에서 읽을 수 있도록 자막 크기·문장 길이·낭독 속도를 다시 설계한 포맷입니다.
+            첫 2초를 “오늘 지갑 열리는 띠는?” 같은 질문으로 열고, 띠별 한 줄은 건강·재물·가족 언어로 정리합니다.
+            같은 대본 구조로 하루 한 편이 나오도록 렌더 스크립트까지 붙여 두었습니다.
+          </p>
+          <div class="tags"><span class="tag">시니어 리터러시</span><span class="tag">질문형 후킹</span><span class="tag">매일 발행</span></div>
+          <a class="link" href="https://youtu.be/svpIRkoMWsA" target="_blank" rel="noopener">쇼츠 보기 →</a>
+        </div>
+        <div class="figs">
+          <div><b>1,008회</b><span>공개 12시간 내 조회</span></div>
+          <div><b>48%</b><span>평균 조회율</span></div>
+          <div><b>51.5%</b><span>계속 시청 비율</span></div>
+          <div><b>2.3만</b><span>28일 채널 조회수</span></div>
+        </div>
+      </article>
+
+      <article class="work">
+        <div class="no">02</div>
+        <div>
+          <h3>유플릭스 Youflix — AI 영상 랭킹 매거진</h3>
+          <div class="meta">웹 매거진 + 쇼츠 동시 운영 · 100점 루브릭 채점</div>
+          <p>
+            같은 주제를 <b>웹 매거진</b>과 <b>쇼츠</b>로 동시에 내보내는 멀티 포맷 실험입니다.
+            쇼츠가 유입을 만들고, 매거진이 검색과 체류를 담당합니다.
+            영상 소재는 전부 AI 생성 이미지·보이스로 만들고, 컷 길이와 자막 위치만 플랫폼별로 다시 잡습니다.
+          </p>
+          <div class="tags"><span class="tag">멀티 포맷</span><span class="tag">AI 이미지·보이스</span><span class="tag">자체 평가 기준</span></div>
+          <a class="link" href="https://17diahgo-wq.github.io/youflix/" target="_blank" rel="noopener">매거진 보기 →</a>
+          <a class="link" href="https://youtube.com/shorts/ITWPwo36ZbM" target="_blank" rel="noopener">쇼츠 보기 →</a>
+        </div>
+        <div class="figs">
+          <div><b>67.0%</b><span>1호 쇼츠 평균 조회율</span></div>
+          <div><b>2</b><span>발행 이슈</span></div>
+          <div><b>1+1</b><span>매거진·쇼츠 동시</span></div>
+          <div><b>100점</b><span>자체 채점 루브릭</span></div>
+        </div>
+      </article>
+
+      <article class="work">
+        <div class="no">03</div>
+        <div>
+          <h3>Forgotten Machines — 영문 공학 다큐</h3>
+          <div class="meta">영문 롱폼 · AI 복원 이미지 · 해외 시청자 대상</div>
+          <p>
+            사라진 기계를 복원하는 영문 공학 다큐멘터리입니다. 국내 시장이 아닌
+            <b>영어권 시청자</b>를 대상으로, 대본 작성부터 이미지 생성·낭독·편집·업로드까지
+            한 파이프라인에서 처리했습니다. 같은 구조로 브랜드의 영문 소개 영상도 만들 수 있습니다.
+          </p>
+          <div class="tags"><span class="tag">영문 대본</span><span class="tag">AI 이미지 복원</span><span class="tag">롱폼</span></div>
+          <a class="link" href="https://youtu.be/z4RaYXUERiA" target="_blank" rel="noopener">영상 보기 →</a>
+        </div>
+        <div class="figs">
+          <div><b>EN</b><span>영문 단독 제작</span></div>
+          <div><b>1화</b><span>수은 아크 정류기</span></div>
+          <div><b>0명</b><span>촬영 인력</span></div>
+          <div><b>1인</b><span>기획·제작·편집</span></div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="works-foot">
+      <span class="ico">!</span>
+      <p>
+        세 채널 모두 <b>아직 성장 중인 채널</b>입니다. 조회수를 부풀려 말하지 않습니다.
+        대신 하루 한 편을 무너지지 않고 계속 올리는 <b>제작 시스템</b>과, 그 과정에서 뽑아낸
+        <b>후킹·자막·낭독 규칙</b>을 드립니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Pricing</div>
+        <h2 style="margin-top:14px">세 단계로만 받습니다</h2>
+        <p>처음부터 큰 계약을 권하지 않습니다. 1편을 보고 판단하시고, 반응이 있으면 정기로 넘어갑니다.</p>
+      </div>
+    </div>
+
+    <div class="plans">
+
+      <div class="plan">
+        <div class="step">Step 01</div>
+        <h3>파일럿 쇼츠 1편</h3>
+        <div class="price"><b>300,000</b><span>원 · 1회</span></div>
+        <p class="goal">우리 업종에 이 톤이 맞는지 1편으로 먼저 확인</p>
+        <ul>
+          <li>15~40초 세로 영상(9:16) 1편</li>
+          <li>기획안·대본 1차 확인 후 제작</li>
+          <li>AI 영상·이미지, 자막, BGM, 한국어 낭독</li>
+          <li>쇼츠·릴스·틱톡 업로드용 파일 + 캡션</li>
+          <li>수정 2회 · 납기 3영업일</li>
+        </ul>
+        <div class="plan-foot">
+          <a class="btn btn-ghost" href="#contact">파일럿 문의</a>
+          <p class="note">자료(제품 사진·상세페이지·기존 영상)만 있으면 시작됩니다</p>
+        </div>
+      </div>
+
+      <div class="plan featured">
+        <span class="badge">가장 많이 선택</span>
+        <div class="step">Step 02</div>
+        <h3>AI 홍보 쇼츠 정기 납품</h3>
+        <div class="price"><b>1,500,000</b><span>원 / 월</span></div>
+        <p class="goal">채널을 “멈추지 않게” 만드는 월 20편 라인</p>
+        <ul>
+          <li><b>월 20편</b> (주 5편, 편당 7만 5천 원)</li>
+          <li>월 콘텐츠 캘린더 + 소재 리스트 1장</li>
+          <li>편당 15~40초, 자막·낭독·BGM 포함</li>
+          <li>고객 채널 예약 업로드 대행 (권한 위임 시)</li>
+          <li>월 1회 성과 리포트 (조회·평균 조회율·계속 시청)</li>
+          <li>편당 수정 1회 · 편당 2영업일 납기</li>
+        </ul>
+        <div class="plan-foot">
+          <a class="btn btn-primary" href="#contact">정기 납품 상담</a>
+          <p class="note">월 단위 계약 · 최소 1개월부터, 3개월부터 톤·데이터가 쌓입니다</p>
+        </div>
+      </div>
+
+      <div class="plan">
+        <div class="step">Step 03</div>
+        <h3>자동화 파이프라인 구축</h3>
+        <div class="price"><b>2,000,000</b><span>원 · 1회</span></div>
+        <p class="goal">대행 없이 우리가 직접 돌리는 제작 시스템</p>
+        <ul>
+          <li>브랜드 전용 템플릿 (인트로·자막·CTA·BGM)</li>
+          <li>소재 데이터 연결 (상품 목록·공지·DB)</li>
+          <li>렌더 스크립트 + 예약 업로드 워크플로</li>
+          <li>운영 매뉴얼 문서 + 2시간 교육</li>
+          <li>구축 2주 · 납품 후 2주 무상 하자 대응</li>
+        </ul>
+        <div class="plan-foot">
+          <a class="btn btn-ghost" href="#contact">구축 문의</a>
+          <p class="note">정기 납품과 함께 쓰면 편당 단가가 가장 낮아집니다</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pricing-note">
+      <div><b>촬영비 없음</b><p>제품 사진과 상세페이지로 장면을 구성합니다. 별도 촬영·스튜디오·모델 비용이 붙지 않습니다.</p></div>
+      <div><b>얼굴 출연 없이 가능</b><p>원장·대표가 직접 나오는 포맷도 만들 수 있지만, 필수는 아닙니다. 기존 촬영본이 있으면 편집으로 살립니다.</p></div>
+      <div><b>광고비 별도</b><p>영상 제작비만 포함입니다. 매체 광고 집행비, 인플루언서 섭외비는 포함되지 않습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Who it's for</div>
+        <h2 style="margin-top:14px">이 다섯 업종을 먼저 합니다</h2>
+        <p>광고가 막히기 쉬운 업종일수록, “무엇을 어떻게 말할지”가 영상의 성패를 가릅니다.</p>
+      </div>
+    </div>
+    <div class="inds">
+      <div class="ind">
+        <div class="em">💊</div>
+        <b>건강기능식품</b>
+        <p>성분·섭취법·타깃별 비교를 3초 안에. 표시광고 금지 표현은 대본 단계에서 걸러 냅니다.</p>
+      </div>
+      <div class="ind">
+        <div class="em">🏥</div>
+        <b>병원·한의원</b>
+        <p>치료 효과·비교 표현 없이도 신뢰를 만드는 정보형 포맷. 원장 출연 없이 운영 가능합니다.</p>
+      </div>
+      <div class="ind">
+        <div class="em">🏢</div>
+        <b>부동산 중개</b>
+        <p>매물 나열 대신 “이 지역 수익률 계산”류 정보형. 매주 같은 포맷으로 쌓이는 채널을 만듭니다.</p>
+      </div>
+      <div class="ind">
+        <div class="em">🔮</div>
+        <b>사주·타로</b>
+        <p>짧은 풀이 → 카톡 채널 상담 전환. 매일 같은 시간에 올라가는 운세 콘텐츠로 재방문을 만듭니다.</p>
+      </div>
+      <div class="ind">
+        <div class="em">🛍️</div>
+        <b>스마트스토어·소상공인</b>
+        <p>상세페이지 한 장을 20편의 영상으로 쪼갭니다. 새 제품마다 반복할 필요 없는 템플릿으로.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Process</div>
+        <h2 style="margin-top:14px">진행은 네 단계, 확인은 두 번</h2>
+        <p>대본과 최종본에서만 확인을 받습니다. 그 사이에 메일 왕복을 만들지 않습니다.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="stepbox">
+        <b>자료와 목표 정리</b>
+        <p>제품 사진·상세페이지·기존 영상과 “무엇을 팔고 싶은지” 한 줄을 받습니다. 30분 통화 또는 문서로 충분합니다.</p>
+      </div>
+      <div class="stepbox">
+        <b>대본·구성안 확인</b>
+        <p>첫 3초 후킹, 자막 문구, 장면 순서를 먼저 보내 드립니다. 여기서 방향을 잡고 제작에 들어갑니다.</p>
+      </div>
+      <div class="stepbox">
+        <b>제작·납품</b>
+        <p>AI 영상·이미지 생성, 자막·낭독·사운드 작업 후 플랫폼 규격으로 납품. 파일럿은 3영업일.</p>
+      </div>
+      <div class="stepbox">
+        <b>정기 전환·리포트</b>
+        <p>반응이 있으면 월 20편 캘린더로 전환. 매월 조회·평균 조회율·계속 시청을 정리해 다음 달 소재를 정합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HONEST -->
+<section id="honest">
+  <div class="wrap">
+    <div class="honest">
+      <div>
+        <div class="eyebrow">Before you ask</div>
+        <h2 style="margin-top:14px">먼저 솔직하게 말씀드립니다</h2>
+        <p class="quote">
+          “조회수 몇 회 보장되나요?”라는 질문에는 <b>“보장하지 않습니다”</b>가 정답입니다.
+          보장하는 대신, 편수와 납기와 수정 횟수를 계약서에 적습니다.
+        </p>
+      </div>
+      <ul>
+        <li><span class="k">01</span><span><b>조회수는 보장하지 않습니다.</b> 대신 끝까지 보는 비율(평균 조회율·계속 시청)과 저장·공유로 콘텐츠를 개선합니다.</span></li>
+        <li><span class="k">02</span><span><b>우리 채널도 아직 초기입니다.</b> 큰 숫자를 자랑할 단계가 아니라, 매일 돌아가는 구조를 증명할 수 있는 단계입니다.</span></li>
+        <li><span class="k">03</span><span><b>규제가 있는 업종은 대본을 먼저 검수합니다.</b> 의료·건기식 금지 표현(치료·보장·최상급·체험담)을 제작 전에 정리하고, 필요한 경우 심의용 텍스트를 함께 드립니다.</span></li>
+        <li><span class="k">04</span><span><b>최종 심의 책임은 광고주에게 있습니다.</b> 저희는 문구를 걸러 드리는 단계까지이며, 법률 자문이 아닙니다.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">FAQ</div>
+        <h2 style="margin-top:14px">계약 전에 가장 많이 받는 질문</h2>
+      </div>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>촬영을 꼭 해야 하나요?<span class="pm">+</span></summary>
+        <p>아닙니다. 제품 사진·상세페이지·기존 영상만 있으면 AI로 장면을 구성합니다. 대표나 원장이 직접 나오는 포맷을 원하시면 휴대폰으로 찍은 소재를 편집하는 방식으로 진행합니다.</p>
+      </details>
+      <details>
+        <summary>의료·건기식 표현은 어떻게 처리하나요?<span class="pm">+</span></summary>
+        <p>대본 단계에서 치료 효과 보장, 비교·최상급, 가상 체험담 같은 금지 표현을 걸러 냅니다. 최종 광고 심의와 법적 책임은 광고주에게 있으며, 저희는 심의용 자막·대본 텍스트를 함께 넘겨 드립니다.</p>
+      </details>
+      <details>
+        <summary>조회수나 매출을 보장하나요?<span class="pm">+</span></summary>
+        <p>보장하지 않습니다. 보장하는 것은 편수·납기·수정 횟수입니다. 대신 매월 평균 조회율과 계속 시청 비율을 정리해 어떤 구성이 통했는지 다음 달 소재에 반영합니다.</p>
+      </details>
+      <details>
+        <summary>업로드까지 해 주시나요?<span class="pm">+</span></summary>
+        <p>원하시면 고객 채널에 예약 업로드까지 대행합니다. 계정 권한을 넘기기 부담스러우시면 영상 파일과 캡션·해시태그를 정리해 드리고, 직접 올리시면 됩니다.</p>
+      </details>
+      <details>
+        <summary>수정은 몇 번까지 되나요?<span class="pm">+</span></summary>
+        <p>파일럿은 2회, 정기 납품은 편당 1회입니다. 대본·구성안 단계에서 방향을 먼저 확정하기 때문에 완성본에서 크게 갈아엎는 일을 줄입니다.</p>
+      </details>
+      <details>
+        <summary>영상 저작권과 2차 활용은 어떻게 되나요?<span class="pm">+</span></summary>
+        <p>납품한 영상의 사용권은 브랜드에 있습니다. 광고 소재로 다시 쓰거나 채널에 재업로드하는 것도 가능합니다. 저희는 포트폴리오로만 사용하며, 원치 않으시면 계약서에 명시해 제외합니다.</p>
+      </details>
+      <details>
+        <summary>우리 업종 사례가 없는데 괜찮을까요?<span class="pm">+</span></summary>
+        <p>첫 달이 그 업종의 사례를 만드는 기간입니다. 그래서 큰 계약 대신 파일럿 1편을 먼저 권합니다. 1편의 반응과 톤을 보고 정기 전환 여부를 정하시면 됩니다.</p>
+      </details>
+      <details>
+        <summary>일정과 결제 조건은요?<span class="pm">+</span></summary>
+        <p>파일럿은 자료 수령 후 3영업일, 정기는 주 5편 리듬으로 납품합니다. 계약 기간·결제 조건·세금계산서 발행 여부는 상담 후 계약서로 확정합니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div class="eyebrow" style="justify-content:center">Contact</div>
+      <h2 style="margin-top:16px">파일럿 1편으로 판단하세요</h2>
+      <p>
+        업종, 제품 한 줄 소개, 원하는 편수만 적어 보내 주시면<br>
+        다음 영업일 안에 제작 방향과 견적을 정리해 회신합니다.
+      </p>
+
+      <div class="mailbox" id="mailbox">
+        <span>17diahgo <span class="u">[at]</span> gmail.com</span>
+      </div>
+
+      <div class="contact-actions">
+        <a class="btn btn-primary" id="mail-btn" href="#contact">메일 주소 복사</a>
+        <a class="btn btn-ghost" href="#pricing">상품·단가 다시 보기</a>
+      </div>
+
+      <p class="fineprint">
+        위 주소는 스팸 수집을 피하기 위해 표기만 바꿔 둔 형태입니다. 버튼을 누르면 실제 주소가 복사됩니다.<br>
+        영업일 기준 1일 내 회신 · 견적은 상담 후 확정 · 광고 매체비는 별도
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footrow">
+    <div>
+      <div class="brand" style="margin-bottom:12px">
+        <span class="mark">TS</span>
+        <span class="name"><b>TeamSolo AI Studio</b><em>AI Short-form Production</em></span>
+      </div>
+      <p class="small">
+        AI 숏폼 제작 · 자동화 파이프라인 구축. 쇼츠·릴스·틱톡 세로 영상과 영문 롱폼을 한 파이프라인에서 만듭니다.<br>
+        이 페이지의 수치는 운영 중인 자체 채널의 유튜브 스튜디오 화면 값이며, 채널 성장에 따라 달라집니다. 조회수·매출을 보장하지 않습니다.
+      </p>
+    </div>
+    <div class="footlinks">
+      <a href="#work">실적</a>
+      <a href="#pricing">단가</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">문의</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 이메일은 조각으로 조립해 소스에 통째로 남기지 않습니다.
+  var parts = ["17diahgo","gmail.com"];
+  var addr = parts[0] + String.fromCharCode(64) + parts[1];
+  var btn = document.getElementById("mail-btn");
+  if(!btn) return;
+  btn.addEventListener("click", function(e){
+    e.preventDefault();
+    var done = function(){
+      btn.textContent = "복사되었습니다 · " + addr;
+      setTimeout(function(){ btn.textContent = "메일 주소 복사"; }, 4000);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(addr).then(done, function(){ window.location.href = "mailto:" + addr; });
+    } else {
+      window.location.href = "mailto:" + addr;
+    }
+  });
+})();
+</script>
+</body>
+</html>
