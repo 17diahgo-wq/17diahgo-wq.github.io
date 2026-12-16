@@ -336,6 +336,8 @@ body { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
 .tool .go{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold-dim);align-self:flex-start;padding-bottom:2px;margin-top:4px}
 .affnote{margin:18px 0 0;font-size:10.5px;color:var(--faint);line-height:1.85;max-width:98ch;border-top:1px solid var(--line-soft);padding-top:14px}
 .affnote b{color:var(--muted);font-weight:500}
+.affmsg{margin:12px 0 0;font-size:11px;color:var(--gold);line-height:1.7}
+.affmsg[hidden]{display:none}
 .pro .lead,.pro .promise,.pcard .pname,.pcard li,.tools .lead,.tool .tuse,.affnote,.fine{word-break:keep-all;overflow-wrap:break-word}
 @media (max-width:1080px){
   .pro-head{grid-template-columns:1fr}
@@ -345,6 +347,11 @@ body { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
 @media (max-width:640px){
   .prices{grid-template-columns:1fr}
   .tgrid{grid-template-columns:1fr}
+  .brand span{display:none}
+  .brand b{font-size:17px;white-space:nowrap}
+  .nav{gap:12px}
+  .nav-right{gap:8px}
+  .nav-right .pill{padding:6px 10px;font-size:9px;white-space:nowrap}
 }
 </style>
 </head>
@@ -755,6 +762,7 @@ body { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
       <span class="go">제휴 링크 →</span>
     </a>
   </div>
+  <p class="affmsg" id="affMsg" hidden></p>
   <p class="affnote"><b>제휴 고지</b> — 이 영역의 링크로 가입·결제가 이뤄지면 유플릭스에 수수료가 지급될 수 있습니다. 수수료는 <b>별점·등재 판단에 영향을 주지 않으며</b>, 협찬·제휴를 받은 지면은 해당 기사에 표기합니다. 가격·요금제는 각 사가 바꿀 수 있으니 결제 전에 공식 페이지에서 확인하세요. 툴 추천은 등재작의 실제 제작 크레딧과 이번 호 채점 결과를 근거로만 적었습니다.</p>
 </section>
 
@@ -795,9 +803,7 @@ body { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
 <script>
 (function(){
   function open(href){
-    var a=document.createElement('a');
-    a.href=href; a.style.display='none';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    window.location.href=href;
   }
   function addr(){
     var box='MTdkaWFoZ29AZ21haWwuY29t';
@@ -815,7 +821,11 @@ body { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
     var t=ev.target.closest ? ev.target.closest('[data-aff]') : null;
     if(t){
       ev.preventDefault();
-      alert(t.getAttribute('data-aff')+' 제휴 링크를 준비 중입니다. 지금은 공식 사이트에서 직접 확인하시고, 제안·문의는 편집부 메일로 보내 주세요.');
+      var n=document.getElementById('affMsg');
+      if(n){
+        n.textContent=t.getAttribute('data-aff')+' 링크는 아직 준비 중입니다. 지금은 공식 사이트에서 확인하시고, 제휴 제안은 편집부 메일로 보내 주세요.';
+        n.hidden=false;
+      }
     }
   },false);
   var f=document.getElementById('subForm');

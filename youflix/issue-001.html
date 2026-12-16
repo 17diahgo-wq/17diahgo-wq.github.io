@@ -629,9 +629,7 @@ body { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
 <script>
 (function(){
   function open(href){
-    var a=document.createElement('a');
-    a.href=href; a.style.display='none';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    window.location.href=href;
   }
   function addr(){
     var box='MTdkaWFoZ29AZ21haWwuY29t';
@@ -649,7 +647,11 @@ body { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
     var t=ev.target.closest ? ev.target.closest('[data-aff]') : null;
     if(t){
       ev.preventDefault();
-      alert(t.getAttribute('data-aff')+' 제휴 링크를 준비 중입니다. 지금은 공식 사이트에서 직접 확인하시고, 제안·문의는 편집부 메일로 보내 주세요.');
+      var n=document.getElementById('affMsg');
+      if(n){
+        n.textContent=t.getAttribute('data-aff')+' 링크는 아직 준비 중입니다. 지금은 공식 사이트에서 확인하시고, 제휴 제안은 편집부 메일로 보내 주세요.';
+        n.hidden=false;
+      }
     }
   },false);
   var f=document.getElementById('subForm');
