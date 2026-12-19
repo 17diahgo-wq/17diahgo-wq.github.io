@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유플릭스 — 유쉘린 가이드 Issue 004 · 2026.12.19 · 2026 AI 연말 결산 — 조회는 1시간이, 반응은 회차가</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;600;700&family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0B0C; --paper:#121316; --paper2:#17181C;
+  --ink:#E9E5DD; --muted:#8C8A85; --faint:#5C5B58;
+  --gold:#C8A96A; --gold-dim:rgba(200,169,106,.35);
+  --red:#B3341F; --line:rgba(233,229,221,.12); --line-soft:rgba(233,229,221,.07);
+  --serif:'Playfair Display','Noto Serif KR','Noto Serif CJK KR',Georgia,serif;
+  --sans:'Inter','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif;
+  --mono:'Inter','Noto Sans KR',ui-monospace,monospace;
+  --max:1440px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  font-size:16px; line-height:1.6;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 40px}
+.eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.hair{height:1px;background:var(--line);border:0;margin:0}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(10,11,12,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:var(--serif);font-size:19px;letter-spacing:.04em;font-weight:700}
+.brand span{font-size:9.5px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav a{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:6px 0;border-bottom:1px solid transparent;transition:.25s}
+nav a:hover,nav a.on{color:var(--ink);border-bottom-color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:16px}
+.pill{border:1px solid var(--gold-dim);color:var(--gold);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:999px;transition:.25s}
+.pill:hover{background:var(--gold);color:#0A0B0C}
+
+/* ---------- masthead ---------- */
+.mast{display:grid;grid-template-columns:1.65fr .85fr;gap:56px;align-items:end;padding-block:52px 30px}
+.mast h1{font-family:var(--serif);font-weight:700;font-size:clamp(56px,7.2vw,104px);line-height:.92;letter-spacing:-.035em;margin:14px 0 0}
+.mast h1 em{font-style:italic;font-weight:400;font-size:.36em;letter-spacing:.02em;color:var(--gold);vertical-align:super;margin-left:6px}
+.mast .dek{margin:20px 0 0;max-width:34ch;font-family:var(--serif);font-weight:300;font-size:19px;line-height:1.65;color:#CFCAC1}
+.mast .dek b{color:var(--ink);font-weight:600}
+.mast .dek2{margin:16px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+.issue{justify-self:end;text-align:right}
+.issue .no{font-family:var(--serif);font-size:44px;line-height:1;letter-spacing:-.02em}
+.issue .no small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--muted);margin-bottom:8px}
+.issue .meta{font-size:11px;letter-spacing:.12em;color:var(--muted);margin-top:10px;text-transform:uppercase}
+.issue .stats{display:flex;gap:22px;justify-content:flex-end;margin-top:22px}
+.issue .stats div{text-align:right}
+.issue .stats b{display:block;font-family:var(--serif);font-size:24px;font-weight:400;font-variant-numeric:tabular-nums}
+.issue .stats span{font-size:9.5px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:2fr 1fr;gap:40px;padding-block:8px 20px}
+.hero>article,.hero>aside,.compare-grid>div,.weekly>div,.spot>div{min-width:0}
+.plate{position:relative;display:block;overflow:hidden;background:#15161A;isolation:isolate}
+.plate .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:saturate(.92) contrast(1.02)}
+.plate::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.02) 42%,rgba(0,0,0,.55));pointer-events:none;z-index:1}
+.plate::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,12,.25),rgba(10,11,12,0) 45%);pointer-events:none;z-index:1}
+.plate .art{position:absolute;inset:0;z-index:0}
+.hero-plate{aspect-ratio:21/9;width:100%}
+/* 원본 썸네일이 없는 자리(플레이스홀더 아트) */
+.art-a{background:
+  radial-gradient(110% 130% at 12% 10%,#3E5B57 0%,transparent 58%),
+  radial-gradient(90% 110% at 92% 88%,#8A5A2B 0%,transparent 60%),
+  linear-gradient(160deg,#101317,#1B2224 55%,#2A2118)}
+.art-b{background:
+  radial-gradient(120% 120% at 85% 12%,#5B2230 0%,transparent 60%),
+  radial-gradient(80% 90% at 8% 92%,#C8A96A 0%,transparent 55%),
+  linear-gradient(150deg,#0F0F12,#221418 60%,#2E2119)}
+.art-c{background:
+  radial-gradient(120% 130% at 20% 90%,#1E3F63 0%,transparent 62%),
+  radial-gradient(90% 90% at 88% 6%,#5AA7C7 0%,transparent 52%),
+  linear-gradient(140deg,#0B0F14,#12202B 60%,#0E2A34)}
+.art-d{background:
+  radial-gradient(120% 120% at 78% 78%,#3B4A2E 0%,transparent 58%),
+  radial-gradient(90% 90% at 12% 8%,#B9C89A 0%,transparent 46%),
+  linear-gradient(155deg,#0D0F0C,#1A2116 60%,#242B1C)}
+.art-e{background:
+  radial-gradient(110% 120% at 30% 12%,#4A2A5B 0%,transparent 60%),
+  radial-gradient(100% 100% at 90% 90%,#C86A8A 0%,transparent 55%),
+  linear-gradient(150deg,#100D14,#1C1424 60%,#2A1A2C)}
+.art-f{background:
+  radial-gradient(120% 120% at 15% 85%,#0F3B39 0%,transparent 58%),
+  radial-gradient(90% 90% at 85% 15%,#D9E4DC 0%,transparent 40%),
+  linear-gradient(140deg,#0A1211,#12211F 60%,#1B2B27)}
+
+.plate .genre{position:absolute;left:18px;top:16px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(233,229,221,.9);z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.95)}
+.plate .num{position:absolute;left:16px;bottom:4px;font-family:var(--serif);font-size:64px;line-height:1;color:rgba(233,229,221,.16);font-weight:700;letter-spacing:-.04em;z-index:2;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.plate .dur{position:absolute;right:14px;bottom:12px;font-size:10px;letter-spacing:.1em;color:rgba(233,229,221,.88);background:rgba(0,0,0,.6);padding:3px 7px;border-radius:2px;font-variant-numeric:tabular-nums;z-index:2}
+
+.badge{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:6px;background:rgba(6,6,7,.88);border:1px solid var(--gold-dim);padding:5px 9px 5px 8px;border-radius:2px;font-size:10px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;z-index:2}
+.stars{display:inline-flex;gap:2px}
+.star{width:9px;height:9px;display:block;fill:var(--gold)}
+.badge .bibdots{display:inline-flex;gap:3px}
+.badge .bibdots i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:block}
+
+.hero-body{padding-top:22px;border-top:1px solid var(--line);margin-top:18px}
+.hero-meta{display:flex;gap:14px;align-items:center;font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;flex-wrap:wrap}
+.hero-meta i{width:3px;height:3px;background:var(--faint);border-radius:50%;display:block}
+.hero h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.2vw,46px);line-height:1.18;letter-spacing:-.02em;margin:14px 0 10px;word-break:keep-all;overflow-wrap:break-word}
+.hero h2 span{display:block;color:var(--gold);font-style:italic;font-weight:400;font-size:.5em;line-height:1.35;margin-top:8px;letter-spacing:-.01em}
+.chan{font-size:12.5px;color:var(--muted)}
+.chan b{color:var(--ink);font-weight:500}
+.verdict{margin:16px 0 0;font-family:var(--serif);font-weight:300;font-size:17px;line-height:1.75;color:#D6D1C8;max-width:62ch}
+.verdict em{font-style:normal;color:var(--gold)}
+
+.score{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end;border-top:1px solid var(--line);padding-top:20px}
+.total{display:flex;align-items:baseline;gap:8px}
+.total b{font-family:var(--serif);font-size:64px;line-height:.9;font-weight:400;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.total span{font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.bars{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.bar-item{min-width:0}
+.bar-item span{display:block;font-size:9.5px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-bottom:6px;white-space:nowrap;word-break:keep-all}
+.bar-item .track{height:3px;background:rgba(233,229,221,.14);position:relative;overflow:hidden}
+.bar-item .track i{position:absolute;inset:0 auto 0 0;background:var(--gold);display:block}
+.bar-item b{display:block;font-size:11.5px;color:#CFCAC1;margin-top:7px;font-weight:400;font-variant-numeric:tabular-nums}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:24px;border:1px solid var(--line);padding:12px 18px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);transition:.25s}
+.cta:hover{border-color:var(--gold);color:var(--gold)}
+.cta svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.2}
+
+/* right rail */
+.rail{display:flex;flex-direction:column;gap:26px}
+.card{background:var(--paper);border:1px solid var(--line-soft);padding:24px}
+.note p{font-family:var(--serif);font-weight:300;font-size:15.5px;line-height:1.85;color:#D2CDC4;margin:12px 0 0}
+.note p b{font-weight:600;color:var(--ink);border-bottom:1px solid var(--gold-dim)}
+.sig{margin-top:16px;font-size:10.5px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft)}
+.numbers div{background:var(--paper);padding:16px 16px 14px}
+.numbers b{display:block;font-family:var(--serif);font-size:30px;font-weight:400;line-height:1;font-variant-numeric:tabular-nums}
+.numbers span{display:block;margin-top:7px;font-size:9.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+.dist{margin-top:14px}
+.dist .row{display:flex;align-items:center;gap:10px;font-size:10.5px;color:var(--muted);margin-top:9px}
+.dist .row .lb{width:74px;letter-spacing:.08em}
+.dist .row .track{flex:1;height:6px;background:rgba(233,229,221,.08)}
+.dist .row .track i{display:block;height:100%;background:var(--gold)}
+.dist .row .track i.dim{background:rgba(233,229,221,.35)}
+.dist .row b{width:26px;text-align:right;font-weight:400;color:#CFCAC1;font-variant-numeric:tabular-nums}
+
+/* ticker */
+.ticker{display:flex;align-items:center;gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:12px;margin:26px 0 6px;overflow:hidden}
+.ticker .tag{font-size:9.5px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.ticker ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.ticker b{color:#CFCAC1;font-weight:500}
+.up{color:var(--gold)}.down{color:#C4675A}
+
+/* shelves */
+.shelf{padding-block:34px 6px}
+.shelf-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;border-bottom:1px solid var(--line-soft);padding-bottom:12px}
+.shelf-head h3{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:-.01em;margin:0}
+.shelf-head h3 small{font-family:var(--sans);font-size:10px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;margin-left:12px;font-weight:400}
+.more{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.more:hover{color:var(--gold)}
+.scroller{display:flex;gap:20px;overflow-x:auto;padding:2px 0 18px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.vcard{width:300px;flex:0 0 auto;scroll-snap-align:start;cursor:pointer}
+.vcard .plate{aspect-ratio:16/9;width:100%;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.vcard:hover .plate{transform:scale(1.02)}
+.vcard .body{padding-top:12px}
+.vcard h4{font-family:var(--serif);font-size:16px;line-height:1.42;font-weight:600;margin:0 0 6px;letter-spacing:-.005em;overflow:hidden;min-height:45px;word-break:keep-all;overflow-wrap:break-word}
+.vcard .sub{font-size:11px;color:var(--muted)}
+.vcard .row{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:10px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+.vcard .row .s{display:inline-flex;gap:2px}
+.vcard .row .s .star{width:7px;height:7px}
+
+/* compare */
+.compare{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:34px;padding-block:38px}
+.compare-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.compare h3{font-family:var(--serif);font-size:clamp(26px,2.6vw,36px);line-height:1.2;letter-spacing:-.02em;font-weight:700;margin:12px 0 14px}
+.compare p{font-family:var(--serif);font-weight:300;font-size:15.5px;line-height:1.8;color:#CFCAC1;margin:0;max-width:44ch}
+.duel{display:grid;grid-template-columns:1fr 60px 1fr;gap:0;align-items:stretch;border:1px solid var(--line-soft)}
+.duel>div{padding:22px 20px;background:var(--paper)}
+.duel .mid{background:transparent;border-left:1px solid var(--line-soft);border-right:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center;padding:0;font-family:var(--serif);font-style:italic;color:var(--faint);font-size:13px;white-space:nowrap;min-width:0;overflow:hidden}
+.duel .lbl{font-size:9.5px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+.duel .big{font-family:var(--serif);font-size:38px;line-height:1;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.duel .nm{font-size:12.5px;color:var(--muted);line-height:1.6}
+.duel .nm b{display:block;color:var(--ink);font-family:var(--serif);font-size:15px;margin-bottom:3px;font-weight:600}
+
+/* weekly */
+.weekly{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;padding-block:44px;border-bottom:1px solid var(--line)}
+.wk-card{background:var(--paper2);border:1px solid var(--line-soft);display:grid;grid-template-columns:200px 1fr}
+.wk-card .plate{aspect-ratio:auto;height:100%;min-height:180px}
+.wk-body{padding:22px}
+.wk-body h4{font-family:var(--serif);font-size:22px;line-height:1.3;margin:8px 0 8px;font-weight:600}
+.wk-body p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.chapters{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line-soft)}
+.chapters li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:11.5px;color:var(--muted)}
+.chapters li b{color:var(--gold);font-weight:400;font-variant-numeric:tabular-nums;width:36px;flex:0 0 auto}
+table.grades{width:100%;border-collapse:collapse;margin-top:14px;table-layout:fixed}
+table.grades th{text-align:left;font-size:9.5px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;font-weight:500;padding:0 0 8px;border-bottom:1px solid var(--line-soft)}
+table.grades td{padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:12px;color:var(--muted);vertical-align:top;line-height:1.5}
+table.grades td b{color:var(--ink);font-weight:500}
+table.grades th:nth-child(1),table.grades td:nth-child(1){width:31%}
+table.grades th:nth-child(2),table.grades td:nth-child(2){width:11%}
+table.grades th:nth-child(3),table.grades td:nth-child(3){width:11%}
+table.grades th:nth-child(4),table.grades td:nth-child(4){width:47%;padding-left:22px}
+table.grades .g{color:var(--gold);white-space:nowrap}
+table.grades .n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* spotlight */
+.spot{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding-block:44px}
+.quote{font-family:var(--serif);font-size:clamp(19px,2vw,25px);line-height:1.65;font-weight:300;color:#E2DDD3;margin:14px 0 0}
+.quote b{color:var(--gold);font-weight:400}
+.who{margin-top:18px;font-size:11.5px;color:var(--muted);line-height:1.7}
+.code{background:#0D0E10;border:1px solid var(--line-soft);padding:20px;font-family:var(--mono);font-size:11.5px;line-height:1.9;color:#A9A69F;white-space:pre-wrap;margin-top:14px}
+.code .k{color:var(--gold)}
+.code .c{color:#5C5B58}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);padding:5px 10px;font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+
+/* rubric */
+.rubric{padding-block:48px;border-top:1px solid var(--line)}
+.crit{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);margin-top:22px}
+.crit div{background:var(--bg);padding:22px 20px}
+.crit b{display:block;font-family:var(--serif);font-size:17px;font-weight:600;margin-bottom:6px}
+.crit span{display:block;font-size:10px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.crit p{margin:0;font-size:12px;color:var(--muted);line-height:1.7}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px;border-top:1px solid var(--line);padding-top:26px}
+.principles div p{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.75}
+.principles div b{font-family:var(--serif);font-size:15px;font-weight:600}
+
+/* subscribe */
+.subscribe{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:46px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;margin-top:10px}
+.subscribe h3{font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);line-height:1.25;margin:10px 0 10px;font-weight:700;letter-spacing:-.02em}
+.subscribe p{margin:0;font-size:13px;color:var(--muted);max-width:46ch;line-height:1.7}
+.form{display:flex;gap:10px}
+.form input{flex:1;background:transparent;border:1px solid var(--line);color:var(--ink);padding:13px 14px;font-family:var(--sans);font-size:12.5px}
+.form input::placeholder{color:var(--faint)}
+.form button{background:var(--gold);border:0;color:#0A0B0C;padding:0 22px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;cursor:pointer}
+.form button:hover{background:#D9BC80}
+
+/* footer */
+footer{padding-block:44px 60px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer h5{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin:0 0 14px;font-weight:500}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+footer a{font-size:12px;color:var(--muted)}
+footer a:hover{color:var(--ink)}
+.legal{margin-top:36px;border-top:1px solid var(--line-soft);padding-top:20px;font-size:10.5px;color:var(--faint);line-height:1.8;max-width:110ch}
+.legal b{color:var(--muted);font-weight:500}
+
+@media (max-width:1200px){
+  .bars{grid-template-columns:repeat(3,1fr);row-gap:16px}
+}
+@media (max-width:1080px){
+  .wrap{padding:0 26px}
+  .mast{grid-template-columns:1fr;gap:26px}
+  .issue{justify-self:start;text-align:left}
+  .issue .stats{justify-content:flex-start}
+  .hero{grid-template-columns:1fr}
+  .compare-grid,.weekly,.spot,.subscribe{grid-template-columns:1fr;gap:26px}
+  .crit{grid-template-columns:1fr 1fr}
+  .principles{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .wk-card{grid-template-columns:1fr}
+  .wk-card .plate{min-height:160px}
+  nav ul{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .hero-plate{aspect-ratio:16/9}
+  .vcard{width:250px}
+  .mast h1{font-size:clamp(46px,14vw,72px)}
+  .hero h2{font-size:26px}
+  .plate .num{font-size:46px}
+  .ticker ul{gap:18px;font-size:10.5px}
+  .crit{grid-template-columns:1fr}
+  .score{grid-template-columns:1fr;gap:18px}
+  .bars{grid-template-columns:repeat(3,1fr);gap:12px}
+  .duel{grid-template-columns:1fr}
+  .duel .mid{border:0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:10px}
+  .form{flex-direction:column}
+  .form button{padding:13px}
+}
+
+body { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+</style>
+<style>
+/* ---------- Issue 004 전용 ---------- */
+.mast h1{font-size:clamp(36px,4.2vw,58px);line-height:1.12;letter-spacing:-.03em}
+.mast .dek{max-width:48ch}
+.delta-tbl{border:1px solid var(--line);margin-top:22px;overflow-x:auto}
+.delta-tbl table{width:100%;border-collapse:collapse;min-width:680px}
+.delta-tbl th,.delta-tbl td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line-soft);font-size:12.5px;vertical-align:middle}
+.delta-tbl th{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--paper)}
+.delta-tbl td b{font-weight:600}
+.delta-tbl .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.delta-tbl tr:last-child td{border-bottom:0}
+.delta-tbl tr.hi td{background:rgba(200,169,106,.06)}
+.delta-tbl img.mini{width:64px;height:36px;object-fit:cover;border:1px solid var(--line-soft);vertical-align:middle;margin-right:10px}
+.pct{display:inline-block;min-width:58px;text-align:right;font-variant-numeric:tabular-nums}
+.pct.lo{color:#B3341F}
+.pct.hi{color:var(--gold)}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);margin-top:22px}
+.statgrid div{background:var(--bg);padding:16px}
+.statgrid span{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.statgrid b{display:block;margin-top:8px;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.shorts-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start;padding-block:44px;border-top:1px solid var(--line)}
+.shorts-frame{position:relative;width:100%;max-width:360px;aspect-ratio:9/16;background:#000;border:1px solid var(--line)}
+.shorts-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.shorts-note{font-size:12.5px;color:var(--muted);line-height:1.85;max-width:56ch}
+.shorts-note b{color:var(--ink);font-weight:500}
+@media (max-width:1080px){.shorts-wrap{grid-template-columns:1fr}.statgrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><b>유플릭스</b><span>The You-chelin Guide</span></div>
+    <nav>
+      <ul>
+        <li><a href="#today" class="on">오늘의 이슈</a></li>
+        <li><a href="#ranking">2026 순위</a></li>
+        <li><a href="#controls">AI 아닌 영상</a></li>
+        <li><a href="#recap">3개 호 결산</a></li>
+        <li><a href="#shorts">쇼츠</a></li>
+        <li><a href="#pro">PRO</a></li>
+        <li><a href="issue-003.html">아카이브</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a class="pill" href="#pro">PRO</a>
+      <a class="pill" href="#sub">구독</a>
+    </div>
+  </div>
+</header>
+
+<div style="background:#121316;border-bottom:1px solid rgba(233,229,221,.12);padding:8px 0">
+  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;letter-spacing:.08em">
+    <div style="display:flex;gap:10px;align-items:center">
+      <span style="color:#8C8A85;text-transform:uppercase">Archive</span>
+      <a href="index.html" style="color:#0A0B0C;background:#C8A96A;padding:3px 10px;border-radius:999px;font-weight:700">Issue 004 (최신)</a>
+      <a href="issue-003.html" style="color:#E9E5DD;border:1px solid rgba(233,229,221,.22);padding:3px 10px;border-radius:999px">Issue 003</a>
+      <a href="issue-002.html" style="color:#E9E5DD;border:1px solid rgba(233,229,221,.22);padding:3px 10px;border-radius:999px">Issue 002</a>
+      <a href="issue-001.html" style="color:#E9E5DD;border:1px solid rgba(233,229,221,.22);padding:3px 10px;border-radius:999px">Issue 001</a>
+    </div>
+    <div style="color:#8C8A85">2026.12.19 토요일 · 2026 AI 연말 결산 · 무료</div>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<section class="wrap mast" id="today">
+  <div>
+    <div class="eyebrow">유쉘린 가이드 · Issue 004 · 2026 AI 연말 결산</div>
+    <h1>조회는 1시간이,<br>반응은 회차가<em>*</em></h1>
+    <p class="dek">2026년 AI 영상 조회 1위는 <b>1시간 5분짜리 판타지 장편</b>, 18,599,268회. 상위 3편이 10편 조회의 66.8%를 가져갔습니다. 그런데 AI 검색 4위는 <b>“AI를 쓰지 않았다”고 밝힌 실사 단편</b>이었습니다.</p>
+    <p class="dek2">* 2026년 연말 결산입니다. 신규 별점 없이 1~3호의 유쉘린 점수와 2026년 실측 지표만 정리했습니다. 수치는 2026.12.19 14:05–14:55 KST 기준.</p>
+  </div>
+  <div class="issue">
+    <div class="no"><small>Issue</small>004</div>
+    <div class="meta">2026. 12. 19 · Saturday</div>
+    <div class="stats">
+      <div><b>1,852</b><span>수집</span></div>
+      <div><b>644</b><span>연간 목록</span></div>
+      <div><b>22</b><span>등재</span></div>
+      <div><b>00</b><span>★★★</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="hair">
+
+<!-- HERO -->
+<section class="wrap hero">
+  <article>
+    <a class="plate hero-plate" href="https://youtu.be/l-k5bZK1kS0" target="_blank" rel="noopener">
+      <img class="thumb" src="thumbs/i4_epic.jpg" alt="The Return Of The Last King 썸네일" onerror="this.style.display='none'">
+      <span class="genre">다크 판타지 장편 · 2026 조회 1위</span>
+      <span class="badge">조회 1위</span>
+      <span class="num">01</span>
+      <span class="dur">1:05:22</span>
+    </a>
+    <div class="hero-body">
+      <div class="hero-meta"><span>오늘의 1면</span><i></i><span>게시 2026.09.10</span><i></i><span>조회 18,599,268</span><i></i><span>좋아요 61,627</span><i></i><span>참여율 0.33%</span></div>
+      <h2>The Return Of The Last King <span>— AGE OF KINGDOMS Part 4 · 2026년 가장 많이 본 AI 영상</span></h2>
+      <div class="chan"><b>@Epic AI Films</b> · 구독자 29.9만명 · 1시간 5분 22초 · 2026-09-10 게시</div>
+      <p class="verdict">2년차에 접어든 2026년의 AI 영상은 <em>짧은 데모가 아니라 1시간짜리 장편</em>으로 판을 키웠다. 올해 조회 1위는 왕관을 빼앗긴 왕자가 돌아오는 판타지 장편 — AGE OF KINGDOMS 4부로, 유튜브 'AI 정보' 표기를 달고 <b>18,599,268회</b>를 받았다. 설명란은 “An original independent fantasy film by Alex… Made with Seedance 2.5 on Pippit… Created for the Pippit contest”라고 제작 도구와 콘테스트 출전을 스스로 밝힌다. 다만 좋아요율은 <b>0.33%</b>(61,627개)로, 이번 호에서 검증한 상위 10편 가운데 최하위권이다. 조회와 반응은 올해도 같은 곳을 가리키지 않았다.</p>
+
+      <div class="statgrid">
+        <div><span>조회수</span><b>18,599,268</b></div>
+        <div><span>좋아요</span><b>61,627</b></div>
+        <div><span>좋아요율</span><b>0.33%</b></div>
+        <div><span>구독자</span><b>29.9만</b></div>
+      </div>
+      <a class="cta" href="https://youtu.be/l-k5bZK1kS0" target="_blank" rel="noopener">YouTube에서 보기 <svg viewBox="0 0 12 12"><path d="M2 10L10 2M10 2H4M10 2v6"/></svg></a>
+      <p style="margin:14px 0 0;font-size:10.5px;color:var(--faint);line-height:1.7">* 이번 호는 <b style="color:var(--muted)">연말 결산</b>이라 신규 별점을 매기지 않습니다. 1~3호의 유쉘린 100점 루브릭 점수는 4면에 그대로 요약했습니다. 조회·좋아요·구독자는 2026-12-19 14:05–14:55 KST 스냅숏입니다.</p>
+    </div>
+  </article>
+
+  <aside class="rail">
+    <div class="card note">
+      <div class="eyebrow">Editor's Note</div>
+      <p>2026년 한 해 동안 네 번 수집한 AI 영상 후보는 중복을 빼고 <b>1,852편</b>. 그중 1~3호에 <b>22편</b>을 등재했고, ★★★(88점 이상)은 올해도 <b>없었습니다.</b> 연말 결산은 “가장 많이 본 AI 영상”부터 시작했습니다. 1위는 1시간 5분 장편 1,859만 회, 2위 1,827만 회, 3위 1,280만 회 — 상위 세 편이 10편 조회의 <b>66.8%</b>입니다. 그런데 검색 4위(704만 회)는 <b>“No AI was used… Shot on ARRI ALEXA 35”</b>라고 적은 실사 단편이었고, 좋아요율은 상위 AI 10편보다 3.3배 높았습니다. 조회는 1시간이 가져갔고, 반응은 회차가 남겼습니다.</p>
+      <div class="sig">— 유플릭스 편집부</div>
+    </div>
+
+    <div class="card" style="padding:0;border:1px solid var(--line-soft)">
+      <div class="numbers">
+        <div><b>1,852</b><span>누적 수집 (4회 · 중복 제거)</span></div>
+        <div><b>644</b><span>2026 연간 목록 (this year 60회 호출)</span></div>
+        <div><b>22</b><span>1~3호 등재 (★19 + Bib3)</span></div>
+        <div><b>10</b><span>연간 순위 지표 검증</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">1~3호 별점 분포</div>
+      <div class="dist">
+        <div class="row"><span class="lb">★★★</span><div class="track"><i style="width:2%"></i></div><b>0</b></div>
+        <div class="row"><span class="lb">★★</span><div class="track"><i style="width:100%"></i></div><b>13</b></div>
+        <div class="row"><span class="lb">★</span><div class="track"><i style="width:46%"></i></div><b>6</b></div>
+        <div class="row"><span class="lb">Bib</span><div class="track"><i class="dim" style="width:23%"></i></div><b>3</b></div>
+      </div>
+      <p style="margin:16px 0 0;font-size:10.5px;color:var(--faint);line-height:1.7">등재 22편 가운데 조회 100만을 넘은 작품은 0편. 최고 조회는 Europa 454,514회, 최고점은 The Great Harvest 86점입니다.</p>
+    </div>
+  </aside>
+</section>
+
+<!-- TICKER -->
+<div class="wrap">
+  <div class="ticker">
+    <span class="tag">연말 결산 한 줄</span>
+    <ul>
+      <li><b>1위</b> Epic AI Films · The Return Of The Last King · 18,599,268회 · 0.33%</li>
+      <li><b>상위 3편</b> = 상위 10편 조회의 66.8%</li>
+      <li><b>AI 검색 4위는 AI가 아니다</b> — maximise 7,039,802회 · 4.92%</li>
+      <li><b>AI 상위 10편 참여율 중위값 0.58%</b> · 최고 MIMIC 1.47%</li>
+      <li><b>LEVIATHAN</b> 구독자 3.8천명 → 4,306,167회</li>
+      <li><b>1~3호 22편</b> · 최고 86 · ★★★ 0</li>
+    </ul>
+  </div>
+</div>
+
+<!-- RANKING -->
+<section class="wrap" id="ranking" style="padding-block:40px 8px">
+  <div class="shelf-head"><h3>2026 AI 조회 상위 10편<small>지표 검증 완료 · 2026-12-19</small></h3><a class="more" href="#controls">AI 아닌 영상 →</a></div>
+  <div class="delta-tbl">
+    <table>
+      <thead><tr><th class="n">#</th><th>작품 · 채널 · 게시</th><th class="n">길이</th><th class="n">조회</th><th class="n">좋아요</th><th class="n">좋아요율</th><th class="n">구독자</th></tr></thead>
+      <tbody>
+          <tr class="hi"><td class="n"><b>1</b></td><td><img class="mini" src="thumbs/i4_epic.jpg" alt="" onerror="this.style.display='none'"><a href="https://youtu.be/l-k5bZK1kS0" target="_blank" rel="noopener"><b>The Return Of The Last King — AGE OF KINGDOMS Part 4</b></a><div style="color:var(--muted);font-size:11px;margin-top:3px">@Epic AI Films · 2026-09-10</div></td><td class="n">1:05:22</td><td class="n"><b>18,599,268</b></td><td class="n">61,627</td><td class="n"><span class="pct lo">0.33%</span></td><td class="n">29.9만</td></tr>
+          <tr><td class="n"><b>2</b></td><td><img class="mini" src="thumbs/i4_nightfall.jpg" alt="" onerror="this.style.display='none'"><a href="https://youtu.be/qVXG1XlPYcw" target="_blank" rel="noopener"><b>Billionaire Pretended His Card Bounced… His Date Laughed on Camera, Then the Waitress Paid</b></a><div style="color:var(--muted);font-size:11px;margin-top:3px">@Nightfall Drama · 2026-11-17</div></td><td class="n">51:23</td><td class="n"><b>18,275,248</b></td><td class="n">54,901</td><td class="n"><span class="pct lo">0.30%</span></td><td class="n">19.6만</td></tr>
+          <tr><td class="n"><b>3</b></td><td><img class="mini" src="thumbs/i4_causality.jpg" alt="" onerror="this.style.display='none'"><a href="https://youtu.be/BZkPquCm6v8" target="_blank" rel="noopener"><b>제3차 세계대전 이후의 세계 (The World After World War III)</b></a><div style="color:var(--muted);font-size:11px;margin-top:3px">@Causality · 2026-11-12</div></td><td class="n">25:47</td><td class="n"><b>12,803,644</b></td><td class="n">90,157</td><td class="n"><span class="pct ">0.70%</span></td><td class="n">9.94만</td></tr>
+          <tr><td class="n"><b>4</b></td><td><img class="mini" src="thumbs/i4_teer.jpg" alt="" onerror="this.style.display='none'"><a href="https://youtu.be/VBlxAP8hGZ8" target="_blank" rel="noopener"><b>End of Humanity</b></a><div style="color:var(--muted);font-size:11px;margin-top:3px">@Teer · 2026-10-12</div></td><td class="n">18:01</td><td class="n"><b>4,588,348</b></td><td class="n">32,783</td><td class="n"><span class="pct ">0.71%</span></td><td class="n">3.31만</td></tr>
+          <tr><td class="n"><b>5</b></td><td><img class="mini" src="thumbs/i4_leviathan.jpg" alt="" onerror="this.style.display='none'"><a href="https://youtu.be/kJi_Z4IeE_A" target="_blank" rel="noopener"><b>LEVIATHAN (Higgsfield Talent Contest)</b></a><div style="color:var(--muted);font-size:11px;margin-top:3px">@mostafa most · 2026-11-27</div></td><td class="n">7:11</td><td class="n"><b>4,306,167</b></td><td class="n">22,387</td><td class="n"><span class="pct ">0.52%</span></td><td class="n">3.81천</td></tr>
+          <tr><td class="n"><b>6</b></td><td><img class="mini" src="thumbs/i4_mimic.jpg" alt="" onerror="this.style.display='none'"><a href="https://youtu.be/qGOstBqhh3E" target="_blank" rel="noopener"><b>MIMIC (Mimic Part 2)</b></a><div style="color:var(--muted);font-size:11px;margin-top:3px">@The Noctuary · 2026-08-20</div></td><td class="n">6:40</td><td class="n"><b>4,170,897</b></td><td class="n">61,352</td><td class="n"><span class="pct hi">1.47%</span></td><td class="n">4.68만</td></tr>
+          <tr><td class="n"><b>7</b></td><td><img class="mini" src="thumbs/i4_torvael.jpg" alt="" onerror="this.style.display='none'"><a href="https://youtu.be/2AGegNK_dAY" target="_blank" rel="noopener"><b>THE LAST STOP</b></a><div style="color:var(--muted);font-size:11px;margin-top:3px">@TORVÆL · 2026-10-02</div></td><td class="n">8:09</td><td class="n"><b>3,028,901</b></td><td class="n">비공개</td><td class="n"><span class="pct ">—</span></td><td class="n">3.01만</td></tr>
+          <tr><td class="n"><b>8</b></td><td><img class="mini" src="thumbs/i4_karma.jpg" alt="" onerror="this.style.display='none'"><a href="https://youtu.be/ziw03BIcqdU" target="_blank" rel="noopener"><b>STRANDED: Survival Island</b></a><div style="color:var(--muted);font-size:11px;margin-top:3px">@Karma ai films · 2026-05-11</div></td><td class="n">15:18</td><td class="n"><b>3,012,622</b></td><td class="n">11,565</td><td class="n"><span class="pct ">0.38%</span></td><td class="n">1.45만</td></tr>
+          <tr><td class="n"><b>9</b></td><td><img class="mini" src="thumbs/i4_novdrama.jpg" alt="" onerror="this.style.display='none'"><a href="https://youtu.be/v03oauoFveU" target="_blank" rel="noopener"><b>They Rejected a Worthless Half-Blood Girl… Unaware She Was the DRAGON KING'S SECRET DAUGHTER</b></a><div style="color:var(--muted);font-size:11px;margin-top:3px">@Nov Drama · 2026-11-11</div></td><td class="n">1:20:31</td><td class="n"><b>2,896,751</b></td><td class="n">16,762</td><td class="n"><span class="pct ">0.58%</span></td><td class="n">5.88만</td></tr>
+          <tr><td class="n"><b>10</b></td><td><img class="mini" src="thumbs/i4_ssinnaru.jpg" alt="" onerror="this.style.display='none'"><a href="https://youtu.be/8TUMkMJQuCM" target="_blank" rel="noopener"><b>〈장군님 출근하십니다〉 1~9화 몰아보기 AI 드라마</b></a><div style="color:var(--muted);font-size:11px;margin-top:3px">@씬나루 AI Studio · 2026-11-06</div></td><td class="n">1:33:47</td><td class="n"><b>2,741,492</b></td><td class="n">16,316</td><td class="n"><span class="pct ">0.60%</span></td><td class="n">7.13만</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin:16px 0 0;font-size:10.5px;color:var(--faint);line-height:1.8">※ YouTube 공개 검색의 ‘올해(this year)’ 필터로 모은 644편에서 조회 상위 70편을 시청 페이지에서 검증(조회수·좋아요·게시일·구독자·설명란·AI 정보 표기)한 뒤, <b>AI 작품으로 확인된 영상만</b> 올렸습니다. 유튜브 ‘AI 정보’ 표기가 있거나 설명란에 AI 제작을 밝힌 영상입니다. 표기 없이 AI 여부가 확인되지 않은 상위 후보(Gossip Goblin 2,929,847회 등)와 2025년 영상은 제외했습니다. 좋아요율 = 좋아요 ÷ 조회. TORVÆL은 좋아요 수가 비공개입니다.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin-top:30px" class="delta-notes">
+    <div class="card">
+      <div class="eyebrow">길이가 만든 벽</div>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.9">상위 3편(1,859만·1,827만·1,280만)이 10편 조회의 <b style="color:var(--ink)">66.8%</b>. 3위와 4위 사이가 <b style="color:var(--ink)">2.79배</b>입니다. 40분 이상 장편 4편(1:05:22·51:23·1:20:31·1:33:47)이 10편 조회의 <b style="color:var(--ink)">57.1%</b>를 가져갔습니다.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow">조회 1위는 참여율 최하위권</div>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.9">AI 상위 10편의 참여율은 <b style="color:var(--ink)">0.30–1.47%, 중위값 0.58%</b>. 조회 1위 Epic 0.33%, 2위 Nightfall 0.30%로 하위권이고, 최고는 6위 MIMIC <b style="color:var(--ink)">1.47%</b>(시리즈 2편)입니다. 반면 1~3호 등재작의 최고 참여율은 <b style="color:var(--ink)">5.03%</b>였습니다.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow">구독자는 조건이 아니었다</div>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.9">5위 LEVIATHAN은 구독자 <b style="color:var(--ink)">약 3,800명</b> 채널에서 4,306,167회(구독자의 약 1,130배). Karma 208배·Teer 139배·Causality 129배도 100배를 넘습니다. #003 Bib STRANGE WATER(589명·33,435회)와 같은 유형입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTROLS -->
+<section class="wrap" id="controls" style="padding-block:40px 8px">
+  <div class="shelf-head"><h3>대조군 — AI 검색에 오른 AI 아닌 영상<small>페이지 근거로 확인</small></h3></div>
+  <div class="delta-tbl">
+    <table>
+      <thead><tr><th>영상 · 채널 · 게시 · 길이</th><th class="n">조회</th><th class="n">좋아요</th><th class="n">좋아요율</th><th>무엇인가</th></tr></thead>
+      <tbody>
+          <tr><td><a href="https://youtu.be/mEVl0NS0vu8" target="_blank" rel="noopener"><b>That's AI (2026) — Short Film</b></a><div style="color:var(--muted);font-size:11px;margin-top:3px">@maximise · 2026-02-06 · 2:05</div></td><td class="n">7,039,802</td><td class="n">346,113</td><td class="n"><span class="pct hi">4.92%</span></td><td style="color:var(--muted);font-size:11.5px;line-height:1.6"><b>“No AI was used in the process of making this film. Shot on ARRI ALEXA 35.”</b> — AI를 소재로 한 실사 단편</td></tr>
+          <tr><td><a href="https://youtu.be/_Wv9oLUe740" target="_blank" rel="noopener"><b>Artificial — Official Teaser Trailer (2026)</b></a><div style="color:var(--muted);font-size:11px;margin-top:3px">@IGN · 2026-09-09 · 1:17</div></td><td class="n">8,006,161</td><td class="n">48,196</td><td class="n"><span class="pct ">0.60%</span></td><td style="color:var(--muted);font-size:11.5px;line-height:1.6">극장 영화 예고편 — OpenAI 경영권 사태 소재, 앤드루 가필드 출연</td></tr>
+          <tr><td><a href="https://youtu.be/xkPbV3IRe4Y" target="_blank" rel="noopener"><b>THE AI DOC: OR HOW I BECAME AN APOCALOPTIMIST — Official Trailer</b></a><div style="color:var(--muted);font-size:11px;margin-top:3px">@Focus Features · 2026-02-18 · 2:43</div></td><td class="n">6,305,413</td><td class="n">12,674</td><td class="n"><span class="pct ">0.20%</span></td><td style="color:var(--muted);font-size:11.5px;line-height:1.6">극장 다큐멘터리 예고편 (3/27 개봉)</td></tr>
+          <tr><td><a href="https://youtu.be/1LzkIZgxoS4" target="_blank" rel="noopener"><b>LUMINA(루미나) ‘OVERRIDE’ Official MV</b></a><div style="color:var(--muted);font-size:11px;margin-top:3px">@삼성증권 · 2026-09-22 · 2:05</div></td><td class="n">3,079,056</td><td class="n">559</td><td class="n"><span class="pct lo">0.02%</span></td><td style="color:var(--muted);font-size:11.5px;line-height:1.6">기업 채널의 버추얼 그룹 MV — 페이지에 AI 표기 없음 <b>(AI 여부 미확인)</b></td></tr>
+          <tr><td><a href="https://youtu.be/1G5LArU7tmE" target="_blank" rel="noopener"><b>Gods Don't Give Gifts — Official Trailer (2026)</b></a><div style="color:var(--muted);font-size:11px;margin-top:3px">@Gossip Goblin · 2026-10-07 · 1:48</div></td><td class="n">2,929,847</td><td class="n">19,885</td><td class="n"><span class="pct ">0.68%</span></td><td style="color:var(--muted);font-size:11.5px;line-height:1.6">“Coming to theaters this winter”, AI 표기 없음 <b>(AI 여부 미확인 · 순위 제외)</b></td></tr>
+          <tr><td><a href="https://youtu.be/rHDf2DCnBKw" target="_blank" rel="noopener"><b>You’re in an AI video</b></a><div style="color:var(--muted);font-size:11px;margin-top:3px">@Jaydaddy · 2025-06-26 · 0:49</div></td><td class="n">4,017,266</td><td class="n">95,871</td><td class="n"><span class="pct ">2.39%</span></td><td style="color:var(--muted);font-size:11.5px;line-height:1.6"><b>2025년 게시</b> — ‘this year’ 필터에 섞여 올라온 영상 (게시일 확인 후 제외)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px" class="delta-notes">
+    <div class="card">
+      <div class="eyebrow">“AI를 쓰지 않았다”가 더 셌다</div>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.9">AI 검색 조회 4위 「That's AI」는 AI를 소재로 한 실사 단편입니다. 설명란 첫 줄이 <b style="color:var(--ink)">“No AI was used in the process of making this film. Shot on ARRI ALEXA 35.”</b>이고, 좋아요율은 <b style="color:var(--gold)">4.92%</b> — AI 상위 10편 최고(1.47%)의 3.3배입니다. #003의 「기사와 달팽이」(AI 아님·8.33%)와 같은 현상이 연간 규모에서도 나타났습니다.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow">예고편·뉴스·작년 영상</div>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.9">‘올해’ 필터 상위에는 IGN 「Artificial」(극장 영화 예고편 8,006,161회), Focus Features 「THE AI DOC」(다큐 예고편 6,305,413회), Artlist 광고(13,553,566회·1년 전), Amazon MGM 「Ali G」 예고편(10,220,987회)이 섞였습니다. Jaydaddy(4,017,266회)는 <b style="color:var(--ink)">2025.6.26</b> 게시로, 필터가 작년 영상까지 포함한다는 근거입니다. 삼성증권 「LUMINA」 MV는 3,079,056회에 좋아요 559개(0.02%)로, AI 여부는 페이지에서 확인되지 않았습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECAP -->
+<section class="wrap" id="recap" style="padding-block:40px 8px">
+  <div class="shelf-head"><h3>3개 호 결산<small>Issue 001~003 · 등재 22편</small></h3></div>
+  <div class="delta-tbl">
+    <table>
+      <thead><tr><th>호</th><th>발행</th><th class="n">수집 후보</th><th class="n">모집단</th><th>등재(별점+Bib)</th><th>최고점</th><th>최고 참여율</th><th>1면</th></tr></thead>
+      <tbody>
+          <tr><td><b>#001</b></td><td>2026-12-15</td><td class="n">375편</td><td class="n">—</td><td>6편 (★5 + Bib1)</td><td><b>CONTACT 85</b></td><td>Sillage EP.03 3.63%</td><td style="color:var(--muted)">CONTACT</td></tr>
+          <tr><td><b>#002</b></td><td>2026-12-15</td><td class="n">642편</td><td class="n">151편</td><td>7편 (★6 + Bib1)</td><td><b>흔한연애·블리더스 84</b></td><td>MY SEAT 3.51%</td><td style="color:var(--muted)">흔한연애 EP.05</td></tr>
+          <tr><td><b>#003</b></td><td>2026-12-18</td><td class="n">495편</td><td class="n">177편</td><td>9편 (★8 + Bib1)</td><td><b>The Great Harvest 86</b></td><td>THE NIGHT WE NEVER FINISHED 5.03%</td><td style="color:var(--muted)">THE NIGHT WE NEVER FINISHED</td></tr>
+          <tr><td><b>합계</b></td><td>2026-12-15~18</td><td class="n"><b>1,512편</b></td><td class="n">328편</td><td><b>22편 (★19 + Bib3)</b></td><td><b>86</b></td><td><b>5.03%</b></td><td style="color:var(--muted)">고유 1,251편</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="delta-tbl">
+    <table>
+      <thead><tr><th>호</th><th>작품 · 채널</th><th class="n">점수</th><th>등급</th><th class="n">조회</th><th class="n">좋아요율</th></tr></thead>
+      <tbody>
+          <tr><td>003</td><td><b>The Great Harvest</b> <span style="color:var(--faint)">@the_unfold_hq</span></td><td class="n"><b>86</b></td><td>★★</td><td class="n">121,963</td><td class="n">1.88%</td></tr>
+          <tr><td>003</td><td><b>COMFORT FOOD</b> <span style="color:var(--faint)">@solo.aifilms</span></td><td class="n"><b>85</b></td><td>★★</td><td class="n">222,438</td><td class="n">0.47%</td></tr>
+          <tr><td>003</td><td><b>We Woke Up Something on Europa</b> <span style="color:var(--faint)">@ethan4785x</span></td><td class="n"><b>84</b></td><td>★★</td><td class="n">454,514</td><td class="n">1.09%</td></tr>
+          <tr><td>003</td><td><b>구렁덩덩 신선비</b> <span style="color:var(--faint)">@AI단편극장</span></td><td class="n"><b>81</b></td><td>★★</td><td class="n">344,841</td><td class="n">1.03%</td></tr>
+          <tr><td>003</td><td><b>THE NIGHT WE NEVER FINISHED</b> <span style="color:var(--faint)">@HouseofHer9986</span></td><td class="n"><b>81</b></td><td>★★</td><td class="n">41,405</td><td class="n">5.03%</td></tr>
+          <tr><td>003</td><td><b>친구사이 EP.08</b> <span style="color:var(--faint)">@RIstudio-AI</span></td><td class="n"><b>79</b></td><td>★</td><td class="n">74,218</td><td class="n">3.65%</td></tr>
+          <tr><td>003</td><td><b>THE RED HAVEN</b> <span style="color:var(--faint)">@OAbeats</span></td><td class="n"><b>74</b></td><td>★</td><td class="n">109,342</td><td class="n">1.10%</td></tr>
+          <tr><td>003</td><td><b>[무신이 육아한다 12화]</b> <span style="color:var(--faint)">@kalmurim</span></td><td class="n"><b>71</b></td><td>★</td><td class="n">218,162</td><td class="n">0.30%</td></tr>
+          <tr><td>003</td><td><b>STRANGE WATER</b> <span style="color:var(--faint)">@ActuallyMovies</span></td><td class="n"><b>78</b></td><td>Bib</td><td class="n">33,435</td><td class="n">0.76%</td></tr>
+          <tr><td>002</td><td><b>흔한연애 EP.05</b> <span style="color:var(--faint)">@pla_original</span></td><td class="n"><b>84</b></td><td>★★</td><td class="n">80,127</td><td class="n">2.94%</td></tr>
+          <tr><td>002</td><td><b>블리더스</b> <span style="color:var(--faint)">@ByMosX</span></td><td class="n"><b>84</b></td><td>★★</td><td class="n">36,334</td><td class="n">1.97%</td></tr>
+          <tr><td>002</td><td><b>「아씨」 1화</b> <span style="color:var(--faint)">@aitheater_kr</span></td><td class="n"><b>81</b></td><td>★★</td><td class="n">22,295</td><td class="n">0.57%</td></tr>
+          <tr><td>002</td><td><b>MY SEAT · SURVIVAL GAME</b> <span style="color:var(--faint)">@bellscene</span></td><td class="n"><b>79</b></td><td>★★</td><td class="n">56,992</td><td class="n">3.51%</td></tr>
+          <tr><td>002</td><td><b>로즈웰 외계인</b> <span style="color:var(--faint)">@MayaCreatesHistory</span></td><td class="n"><b>75</b></td><td>★</td><td class="n">72,368</td><td class="n">1.41%</td></tr>
+          <tr><td>002</td><td><b>부적절한 사이 EP02</b> <span style="color:var(--faint)">@S13T23</span></td><td class="n"><b>75</b></td><td>★</td><td class="n">45,447</td><td class="n">2.63%</td></tr>
+          <tr><td>002</td><td><b>PLANET UNKNOWN</b> <span style="color:var(--faint)">@bsquaredpix</span></td><td class="n"><b>78</b></td><td>Bib</td><td class="n">21,451</td><td class="n">1.44%</td></tr>
+          <tr><td>001</td><td><b>CONTACT</b> <span style="color:var(--faint)">@DIFFRACT.STUDIO</span></td><td class="n"><b>85</b></td><td>★★</td><td class="n">151,839</td><td class="n">1.27%</td></tr>
+          <tr><td>001</td><td><b>AKUMA</b> <span style="color:var(--faint)">@Rob McLellan</span></td><td class="n"><b>83</b></td><td>★★</td><td class="n">34,198</td><td class="n">0.81%</td></tr>
+          <tr><td>001</td><td><b>불가사리 — 쇠를 먹는 짐승</b> <span style="color:var(--faint)">@AI단편극장</span></td><td class="n"><b>81</b></td><td>★★</td><td class="n">15,476</td><td class="n">0.50%</td></tr>
+          <tr><td>001</td><td><b>Sillage EP.03</b> <span style="color:var(--faint)">@unmute pictures</span></td><td class="n"><b>79</b></td><td>★★</td><td class="n">41,625</td><td class="n">3.63%</td></tr>
+          <tr><td>001</td><td><b>Seinfeld: Festivus 2026</b> <span style="color:var(--faint)">@Grickus AI</span></td><td class="n"><b>77</b></td><td>★</td><td class="n">69,711</td><td class="n">2.30%</td></tr>
+          <tr><td>001</td><td><b>귀신이 월세를 안 내요</b> <span style="color:var(--faint)">@별규 극장</span></td><td class="n"><b>71</b></td><td>Bib</td><td class="n">37,471</td><td class="n">0.58%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin:16px 0 0;font-size:10.5px;color:var(--faint);line-height:1.8">※ 점수는 유쉘린 100점 루브릭 v1.0(서사22 / 연출18 / 기술16 / 사운드12 / 독창성18 / 일관성14) 자체 평가입니다. 조회·좋아요율은 각 호 원장의 확인 시점 값이며, 3개 호 모두 사운드 12점은 미청취 잠정치(최대 8/12)입니다. Issue #002·#003의 자세한 사유는 각 호 아카이브(<a href="issue-002.html">002</a> · <a href="issue-003.html">003</a>)에 있습니다.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin-top:30px" class="delta-notes">
+    <div class="card">
+      <div class="eyebrow">연말의 발견</div>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.9">Issue #002 등재작 <b style="color:var(--ink)">「블리더스」(84점)</b>의 제작자 <b style="color:var(--ink)">@ByMosX</b>가 9월 단편 「It Woke Up After 1,000 Years」로 <b style="color:var(--ink)">1,048,063회</b>(0.61%)를 만들었습니다. 등재작 제작자가 연말에 100만 회를 넘긴 첫 사례입니다.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow">3개 호 등재작 vs 연간 상위</div>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.9">등재 22편 중 조회 100만 돌파는 <b style="color:var(--ink)">0편</b>(최고 Europa 454,514회)이지만, 연간 조회 상위 10편은 전부 274만 회 이상입니다. 주간 심사가 “그 주에 발견된 것”만 보기 때문입니다 — 표본의 한계로 남깁니다.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow">판정</div>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.9"><b style="color:var(--gold)">「조회는 1시간이, 반응은 회차가」</b> — 2026년 AI 조회의 정점은 장편이 가져갔고, 좋아요는 시리즈(회차)가 남겼습니다. AI 검색 상위에는 AI 아닌 영상이 또 섞였고, 구독자 수는 여전히 조건이 아닙니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SHORTS -->
+<section class="wrap shorts-wrap" id="shorts">
+  <div>
+    <div class="shorts-frame">
+      <iframe src="https://www.youtube.com/embed/FxM3dFO6RXI" title="유플릭스 Issue 004 쇼츠" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+  <div>
+    <div class="eyebrow">이번 호 쇼츠 · 0:58</div>
+    <h3 style="font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.3;margin:12px 0 0;letter-spacing:-.02em">2026 AI 연말 결산: 조회 1위는 1시간 5분 AI 장편</h3>
+    <p class="shorts-note" style="margin-top:16px">영상은 <b>원작 클립을 쓰지 않았습니다.</b> 원작 썸네일 정지 이미지·자체 차트·자체 내레이션(합성음성)으로만 구성했고, 원작 제목과 링크는 쇼츠 설명란과 이 페이지에 표기합니다. 마지막 3초에는 다음 호(Issue 005 · 2027 AI 영상 전망) 예고와 구독 안내가 들어 있습니다.</p>
+    <p class="shorts-note" style="margin-top:12px">다음 호는 <b>2027 AI 영상 전망</b>입니다. 새해 첫 주, 2026년의 숫자가 어디로 이어지는지 정리합니다.</p>
+    <a class="cta" href="https://youtube.com/shorts/FxM3dFO6RXI" target="_blank" rel="noopener">쇼츠로 보기 <svg viewBox="0 0 12 12"><path d="M2 10L10 2M10 2H4M10 2v6"/></svg></a>
+  </div>
+</section>
+
+<!-- RUBRIC -->
+<section class="wrap" id="rubric" style="padding-block:44px;border-top:1px solid var(--line)">
+  <div class="shelf-head"><h3>별점 기준<small>유쉘린 100점 루브릭 v1.0</small></h3></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)">
+    <div style="background:var(--bg);padding:20px"><div class="eyebrow">서사 · 22</div><p style="margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.8">첫 3초의 훅, 인과의 밀도, 결말의 완결성. 회차물은 회차 단독 완결성으로 본다.</p></div>
+    <div style="background:var(--bg);padding:20px"><div class="eyebrow">연출 · 18</div><p style="margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.8">앵글 선택의 이유, 빛과 심도의 설계, 컷 리듬.</p></div>
+    <div style="background:var(--bg);padding:20px"><div class="eyebrow">기술 · 16</div><p style="margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.8">해부 정합, 손·치아·눈동자, 프레임 간 인물 고정, 워터마크 침범.</p></div>
+    <div style="background:var(--bg);padding:20px"><div class="eyebrow">사운드 · 12 (잠정)</div><p style="margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.8">1~3호 모두 미청취. 자막 언어·크레딧·자동 더빙 표기로 최대 8/12.</p></div>
+    <div style="background:var(--bg);padding:20px"><div class="eyebrow">독창성 · 18</div><p style="margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.8">이야기의 출처가 자기 것인가. 남의 IP·생성 프롬프트형 서사는 감점.</p></div>
+    <div style="background:var(--bg);padding:20px"><div class="eyebrow">일관성 · 14</div><p style="margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.8">장면 간 캐릭터·소품 고정, 시리즈로 이어질 수 있는가.</p></div>
+  </div>
+  <p style="margin:16px 0 0;font-size:10.5px;color:var(--faint);line-height:1.8">★★★ 88점 이상 · ★★ 80–87 · ★ 70–79 · Bib = 구독자 3만 이하 + 이번 주 업로드 + 총점 70↑ + 서사·독창성 30↑. <b style="color:var(--muted)">이번 호(연말 결산)는 신규 등재가 없습니다.</b> 별점은 팔지 않습니다.</p>
+</section>
+
+<!-- PRO -->
+<section class="wrap pro" id="pro">
+  <div class="pro-head">
+    <div>
+      <div class="eyebrow">PRO · 크리에이터 리포트</div>
+      <h3>내 작품을 같은 6기준으로 채점해 드립니다</h3>
+      <p class="lead">이번 호 등재작 8편과 같은 루브릭으로, 보내주신 영상 1편을 프레임·서사·크레딧 단위로 분석합니다. 다음 호 등재 여부와 무관하게, 고칠 지점을 순서대로 적어 드립니다.</p>
+    </div>
+    <div class="promise"><b>하지 않는 것</b><br>조회수 구매·좋아요 대행·순위 조작은 받지 않습니다.<br><b>표기 원칙</b><br>유료 분석은 매거진에 등재하지 않고, 별점과 분리해 표기합니다.</div>
+  </div>
+  <div class="prices">
+    <div class="pcard">
+      <div class="tag">1회</div>
+      <div class="pname">정밀 분석</div>
+      <div class="price">19,000<span>원</span></div>
+      <div class="per">영상 1편 · 3영업일</div>
+      <ul>
+        <li><b>6기준 점수표</b> — 항목별 배점과 감점 사유</li>
+        <li><b>프레임 지적</b> — 해부·손·워터마크 위치 표시</li>
+        <li><b>고칠 순서 3가지</b> — 다음 편에 바로 적용</li>
+      </ul>
+      <a class="pbtn" data-m="bWFpbHRvOjE3ZGlhaGdvQGdtYWlsLmNvbT9zdWJqZWN0PVvsnKDtlIzrpq3siqRdIOygleu0gCDrtoTshJ0g7Iug7LKt" href="#pro">신청하기</a>
+      <p class="fine">버튼을 누르면 메일 앱에 신청 양식이 채워집니다. 앱이 없으면 <b>17diahgo [at] gmail.com</b> 으로 영상 URL만 보내 주세요.</p>
+    </div>
+    <div class="pcard hot">
+      <div class="tag">월간</div>
+      <div class="pname">주간 데이터 팩</div>
+      <div class="price">9,900<span>원 / 월</span></div>
+      <div class="per">매주 금요일 · 4회</div>
+      <ul>
+        <li><b>이번 주 177편</b> 원자료 (조회·좋아요·참여율)</li>
+        <li><b>참여율 상위·하위</b> 대조와 해설</li>
+        <li><b>툴·워크플로 크레딧</b> — 어떤 툴로 만든 작품이 이겼나</li>
+      </ul>
+      <a class="pbtn" data-m="bWFpbHRvOjE3ZGlhaGdvQGdtYWlsLmNvbT9zdWJqZWN0PVvsnKDtlIzrpq3siqRdIOyjvOqwhCDrjbDsnbTthLAg7YypIOq1rOuPhSDsi6Dssq0=" href="#pro">구독 신청</a>
+      <p class="fine">매주 발행분을 메일로 보내 드립니다. 카드 결제 링크는 준비 중이며, 지금은 신청 메일로 접수합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SUB -->
+<section class="wrap" id="sub" style="padding-block:10px 46px">
+  <div class="card" style="padding:28px">
+    <div class="eyebrow">무료 구독</div>
+    <h3 style="font-family:var(--serif);font-size:24px;margin:10px 0 0">매주 주말, 1,852편 중 남은 것만</h3>
+    <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.8">이메일 주소를 남겨 주시면 다음 호 링크를 보내 드립니다. 광고·제휴 메일은 보내지 않습니다.</p>
+    <form id="subForm" data-a="MTdkaWFoZ29AZ21haWwuY29t" style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+      <input type="email" placeholder="you@example.com" style="flex:1;min-width:220px;background:#0A0B0C;border:1px solid var(--line);color:var(--ink);padding:12px 14px;font-size:13px">
+      <button type="submit" class="pbtn" style="margin:0;padding:12px 22px">구독 신청</button>
+    </form>
+    <p class="fine">주소는 발송에만 쓰고 저장하지 않습니다.</p>
+  </div>
+</section>
+
+<footer style="border-top:1px solid var(--line);padding-block:34px 60px">
+  <div class="wrap" style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px">
+    <div>
+      <div class="brand" style="margin-bottom:10px"><b>유플릭스</b><span>The You-chelin Guide</span></div>
+      <p style="font-size:11px;color:var(--faint);line-height:1.9;max-width:46ch">AI 영상 주간 랭킹 매거진. 조회수가 아니라 여섯 기준으로 채점하고, 원작 클립은 쓰지 않습니다. 원작 제목과 링크만 표기합니다.</p>
+    </div>
+    <div><h5 class="eyebrow">호</h5><ul style="list-style:none;margin:10px 0 0;padding:0;font-size:11.5px;line-height:2.2;color:var(--muted)"><li><a href="index.html">Issue 004 · 2026.12.19</a></li><li><a href="issue-003.html">Issue 003 · 2026.12.18</a></li><li><a href="issue-002.html">Issue 002 · 2026.12.15</a></li><li><a href="issue-001.html">Issue 001 · 2026.12.15</a></li></ul></div>
+    <div><h5 class="eyebrow">Contact</h5><ul style="list-style:none;margin:10px 0 0;padding:0;font-size:11.5px;line-height:2.2;color:var(--muted)"><li><a href="#sub">제보·구독</a></li><li><a href="#pro">광고·제휴·유료 신청</a></li><li><a href="#rubric">별점 기준</a></li></ul><p style="font-size:10.5px;color:var(--faint);margin:14px 0 0;line-height:1.8">편집부 메일<br>17diahgo [at] gmail.com</p></div>
+  </div>
+  <div class="wrap" style="margin-top:26px;font-size:10px;color:var(--faint);line-height:1.8">
+    모든 조회·좋아요·구독자 수치는 2026.12.19 14:05–14:55 KST 기준이며 이후 변동됩니다. 별점과 Bib는 자체 평가이고 유튜브 지표가 아닙니다. 2026년 순위는 YouTube 공개 검색 ‘this year’ 필터 결과에서 확인·검증한 값이며, AI 여부가 확인되지 않은 영상은 제외했습니다.
+  </div>
+</footer>
+
+<!-- 문의 주소는 소스에 두지 않고, 누를 때만 조립합니다(수집 로봇 방지) -->
+<script>
+(function(){
+  function open(href){ window.location.href=href; }
+  function addr(){ var box='MTdkaWFoZ29AZ21haWwuY29t'; try{ return atob(box); }catch(e){ return ''; } }
+  document.addEventListener('click',function(ev){
+    var m=ev.target.closest ? ev.target.closest('[data-m]') : null;
+    if(m){
+      ev.preventDefault();
+      var u=''; try{ u=atob(m.getAttribute('data-m')); }catch(e){ u=''; }
+      if(u){ open(u); } else { var a=addr(); if(a) open('mailto:'+a); }
+      return;
+    }
+  },false);
+  var f=document.getElementById('subForm');
+  if(f){
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var i=f.querySelector('input'), v=((i&&i.value)||'').replace(/\s+/g,'');
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ alert('이메일 주소를 확인해 주세요'); if(i) i.focus(); return; }
+      var a=(f.getAttribute('data-a')||''); var box=''; try{ box=atob(a); }catch(e){ box=addr(); }
+      if(!box) return;
+      open('mailto:'+box+'?subject='+encodeURIComponent('[유플릭스 무료 구독] '+v)+'&body='+encodeURIComponent('구독 신청 이메일: '+v));
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
